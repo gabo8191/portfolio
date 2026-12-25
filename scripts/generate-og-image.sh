@@ -7,7 +7,7 @@
 #   ./scripts/generate-og-image.sh
 #
 # Para cambiar el diseno, edita assets/og/og-image.template.svg.
-# Para cambiar los textos, edita los bloques TECH / ROLE / LOCATION / SUBTITLE / STICKER de cada idioma.
+# Para cambiar los textos, edita los bloques ROLE / SUBTITLE de cada idioma.
 #
 # Las fuentes de marca se descargan una sola vez a una cache local aislada
 # (assets/og/.fonts, ignorada por git) para que el render sea identico en
@@ -26,10 +26,6 @@ HEIGHT=630
 # --- Textos --------------------------------------------------------------------
 # El "&" debe ir como "&amp;" (es XML).
 # Un bloque por idioma; el nombre del archivo de salida va en OUT_<lang>.
-declare -A TECH=(
-  [en]="BACKEND · INTEGRATIONS · SQL · PRODUCTION SUPPORT · INTERNAL TOOLS · REMOTE"
-  [es]="BACKEND · INTEGRACIONES · SQL · SOPORTE DE PRODUCCIÓN · HERRAMIENTAS INTERNAS"
-)
 declare -A ROLE=(
   [en]="Backend &amp; Integration Engineer"
   [es]="Ingeniero Backend y de Integraciones"
@@ -37,19 +33,6 @@ declare -A ROLE=(
 declare -A SUBTITLE=(
   [en]="Backend systems, integrations and production support"
   [es]="Sistemas backend, integraciones y soporte de producción"
-)
-declare -A LOCATION=(
-  [en]="Tunja, Colombia · Remote"
-  [es]="Tunja, Colombia · Remoto"
-)
-# Same outcome stickers as the hero (src/i18n/ui.ts → stickers.items).
-declare -A STICKER1=(
-  [en]="Systems that talk"
-  [es]="Sistemas que se hablan"
-)
-declare -A STICKER2=(
-  [en]="Bugs traced to the root"
-  [es]="Errores hasta la raíz"
 )
 declare -A OUT=(
   [en]="$ROOT_DIR/public/og-image.png"
@@ -60,7 +43,6 @@ declare -A OUT=(
 FONTS=(
   "ArchivoBlack.ttf|https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf"
   "SpaceGrotesk.ttf|https://github.com/google/fonts/raw/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
-  "JetBrainsMono.ttf|https://github.com/google/fonts/raw/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
 )
 
 # --- Verificaciones previas ----------------------------------------------------
@@ -130,14 +112,14 @@ esc() {
   printf '%s' "$s"
 }
 
+# Upscaled without smoothing so the pixel art stays sharp
+PORTRAIT="$(magick "$ROOT_DIR/public/portrait.png" -filter point -resize 400% png:- | base64 -w0)"
+
 for lang in en es; do
   svg="$(cat "$TEMPLATE")"
-  svg="${svg//@@TECH@@/$(esc "${TECH[$lang]}")}"
   svg="${svg//@@ROLE@@/$(esc "${ROLE[$lang]}")}"
   svg="${svg//@@SUBTITLE@@/$(esc "${SUBTITLE[$lang]}")}"
-  svg="${svg//@@LOCATION@@/$(esc "${LOCATION[$lang]}")}"
-  svg="${svg//@@STICKER1@@/$(esc "${STICKER1[$lang]}")}"
-  svg="${svg//@@STICKER2@@/$(esc "${STICKER2[$lang]}")}"
+  svg="${svg//@@PORTRAIT@@/$PORTRAIT}"
 
   tmp_svg="$FC_HOME/og-$lang.svg"
   printf '%s' "$svg" >"$tmp_svg"
