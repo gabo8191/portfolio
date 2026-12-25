@@ -12,7 +12,7 @@ Personal site for my backend, integration, production support and internal tools
 
 ## Stack
 
-Astro with plain CSS and one small script for the filters. No UI framework or animation library. The visual rules are in `design.md`. Static pages are built for GitHub Pages under `/portfolio/`; the site URL and base path can be configured in `astro.config.mjs` as documented in `docs/DOMINIO-PROPIO.md`.
+Astro with plain CSS and two small scripts, for the filters and the motion. No UI framework or animation library. The visual rules are in `design.md`. Static pages are built for GitHub Pages under `/portfolio/`; the site URL and base path can be configured in `astro.config.mjs` as documented in `docs/DOMINIO-PROPIO.md`.
 
 ## Development
 

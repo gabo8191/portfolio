@@ -27,7 +27,24 @@ function setup(root: HTMLElement) {
     if (empty) empty.hidden = items.some((item) => !item.hidden);
   };
 
-  form.addEventListener('change', apply);
+  // Rows that stay slide to their new place instead of jumping
+  const applyMoving = () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+    const moving = [...items, ...groups.flatMap((group) => group.querySelector<HTMLElement>('h3') ?? [])];
+    moving.forEach((element, index) => {
+      element.style.viewTransitionName = `row-${index}`;
+    });
+    document.documentElement.dataset.filtering = '';
+    document.startViewTransition(apply).finished.finally(() => {
+      for (const element of moving) element.style.viewTransitionName = '';
+      delete document.documentElement.dataset.filtering;
+    });
+  };
+
+  form.addEventListener('change', applyMoving);
   form.addEventListener('submit', (event) => event.preventDefault());
   // Browsers restore form values on reload: keep the list in step with them
   apply();

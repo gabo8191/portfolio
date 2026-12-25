@@ -146,11 +146,30 @@ select {
 }
 
 /* Pixel art: scaled without smoothing */
-.side__id img {
+.portrait {
+  flex: none;
   width: 4.5rem;
   padding: 0.5rem 0.5rem 0;
   background: var(--yellow);
+}
+
+.portrait > * {
+  display: block;
+  width: 100%;
   image-rendering: pixelated;
+}
+
+.portrait svg {
+  height: auto;
+  margin-top: calc(-100% * 306 / 236);
+}
+
+.portrait__glint {
+  transform: translate(calc(var(--look-x, -1) * 6px), calc(var(--look-y, 0) * 6px));
+}
+
+.portrait__lid {
+  opacity: 0;
 }
 
 .side__nav {
@@ -216,12 +235,13 @@ select {
     font-size: var(--text-title);
   }
 
-  .side__id img {
+  .portrait {
+    display: block;
     width: 100%;
     padding: 1.75rem 2.25rem 0;
   }
 
-  .side__id span {
+  .side__id > :last-child {
     display: block;
     padding: 1.25rem 1.5rem 1.5rem;
   }
@@ -352,12 +372,19 @@ select {
   color: var(--paper);
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 150ms, color 150ms;
+  box-shadow: 0.3rem 0.3rem 0 var(--yellow);
+  transition: background-color 150ms, color 150ms, box-shadow 100ms steps(2), translate 100ms steps(2);
 }
 
 .btn:hover {
   background: var(--yellow);
   color: var(--ink);
+  box-shadow: 0.3rem 0.3rem 0 var(--ink);
+}
+
+.btn:active {
+  translate: 0.3rem 0.3rem;
+  box-shadow: 0 0 0 var(--ink);
 }
 
 .link {
@@ -436,12 +463,18 @@ select {
   background: var(--ink);
 }
 
+/* Month under the pointer; it needs the shaded years, so only from 72rem */
+.timeline__head {
+  display: none;
+}
+
 .timeline__detail {
   display: none;
   gap: 1rem;
   justify-items: start;
   padding: 1.25rem 0.5rem 1.75rem;
-  transition: opacity 150ms;
+  clip-path: inset(0);
+  transition: clip-path 240ms steps(8);
 }
 
 .timeline__item:has(> label :checked) .timeline__detail {
@@ -450,7 +483,7 @@ select {
 
 @starting-style {
   .timeline__item:has(> label :checked) .timeline__detail {
-    opacity: 0;
+    clip-path: inset(0 0 100%);
   }
 }
 
@@ -482,6 +515,43 @@ select {
 
   .timeline__years span:nth-child(odd) {
     background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
+
+  .timeline__head {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: block;
+    width: calc(100% / var(--months));
+    background: var(--yellow);
+    opacity: 0;
+    transform: translateX(calc(var(--month, 0) * 100%));
+  }
+
+  .timeline__head[data-on] {
+    opacity: 1;
+  }
+
+  .timeline__head b {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    padding: 0.5rem 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    white-space: nowrap;
+  }
+
+  .timeline__head b:empty {
+    display: none;
+  }
+
+  .timeline__head[data-flip] b {
+    right: 100%;
+    left: auto;
+  }
+
+  .timeline__bar[data-live] {
+    scale: 1 1.6;
   }
 
   .timeline__row,
@@ -697,14 +767,195 @@ select {
   text-decoration-color: currentcolor;
 }
 
-/* ── Motion: only answers an action, 150 ms ───────────────────────── */
+/* ── Pixel scenes ─────────────────────────────────────────────────── */
+.scene {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  background: var(--ink);
+  fill: var(--paper);
+}
+
+.px-move,
+.px-fix,
+.px-hot {
+  fill: var(--yellow);
+}
+
+.px-scan {
+  fill: var(--yellow);
+  opacity: 0;
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────
+   Pixel art moves in steps, so almost everything here does too. Nothing loops: what plays
+   by itself ends in under five seconds, on the finished state. */
+@keyframes bar-grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes head-sweep {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc((var(--months) - 1) * 100%));
+  }
+}
+
+@keyframes blink {
+  0%,
+  45%,
+  55%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  46%,
+  91% {
+    opacity: 1;
+  }
+}
+
+@keyframes px-move {
+  from {
+    transform: translateX(-144px);
+  }
+}
+
+@keyframes px-fix {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  75%,
+  85% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+}
+
+@keyframes px-scan {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(216px);
+  }
+}
+
+@keyframes px-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-64px);
+  }
+}
+
+@keyframes step-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -2rem 0;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .portrait__lid {
+    animation: blink 2.4s 1.2s step-end;
+  }
+
+  .timeline__bar {
+    transition: scale 120ms steps(3);
+    animation: bar-grow 500ms calc(var(--start) / var(--months) * 1.8s) steps(8) backwards;
+  }
+
+  .timeline__head {
+    animation: head-sweep 2.1s steps(48);
+  }
+
+  [data-play] .px-move {
+    animation: px-move 1.1s calc(var(--step) * 260ms) steps(18) backwards;
+  }
+
+  [data-play] .px-fix {
+    animation: px-fix 1.8s step-end backwards;
+  }
+
+  [data-play] .px-scan {
+    animation: px-scan 1.3s steps(27);
+  }
+
+  [data-play] .px-drop {
+    animation: px-drop 320ms calc(var(--step) * 90ms) steps(8) backwards;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .projects li,
+    .index-list a,
+    .columns > * {
+      animation: step-in steps(10) backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 9rem;
+    }
+  }
+
+  /* Between pages the side bar stays, its mark slides to the new link and the page is
+     drawn from left to right */
   @view-transition {
     navigation: auto;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  .side {
+    view-transition-name: side;
+  }
+
+  .side__nav a[aria-current] {
+    view-transition-name: here;
+  }
+
+  main {
+    view-transition-name: page;
+  }
+
+  ::view-transition-group(here) {
+    animation-duration: 220ms;
+    animation-timing-function: steps(8);
+  }
+
+  ::view-transition-old(page) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(page) {
+    animation: bar-grow 320ms steps(12);
+  }
+
+  /* While filtering only the rows move */
+  [data-filtering] :is(main, .side, .side__nav a) {
+    view-transition-name: none;
+  }
+
+  [data-filtering]::view-transition-old(root),
+  [data-filtering]::view-transition-new(root) {
     animation-duration: 150ms;
   }
 }
@@ -714,9 +965,8 @@ select {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  .timeline__detail,
+  .btn {
+    transition: none;
   }
 }

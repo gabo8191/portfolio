@@ -9,7 +9,7 @@ The site reads like the console of a person who debugs systems: a fixed side bar
 | `--ink` | `#0d0d0d` | Text, side bar, timeline bars, buttons |
 | `--paper` | `#f3f3f0` | Background of every page |
 | `--muted` | `#52524d` | Secondary text on paper |
-| `--yellow` | `#ffd93d` | What is selected or under the pointer, and the portrait |
+| `--yellow` | `#ffd93d` | What is selected, under the pointer or in motion, and the portrait |
 
 Yellow never fills a section. Contrast: ink on yellow 14:1, muted on paper 7:1.
 
@@ -22,7 +22,7 @@ Yellow never fills a section. Contrast: ink on yellow 14:1, muted on paper 7:1.
 
 - From 60rem the side bar stays fixed on the left with the portrait and the navigation. Below that it becomes a compact block at the top, with every link visible and no menu button.
 - No heroes, color bands or closing calls to action. Contact lives in the footer and on its own page.
-- No dividers, frames, shadows or rounded corners.
+- No dividers, frames, blurred shadows or rounded corners.
 
 ## Timeline
 
@@ -36,7 +36,19 @@ Each row is a radio button: arrow keys work and there is no script for the selec
 
 ## Motion
 
-Only as an answer to an action, 150 ms: hover and selected colors, the detail of a chosen project and the cross-fade between pages. Nothing moves on load, on scroll or on a timer. `prefers-reduced-motion` turns it off.
+Pixel art moves in steps, so the motion uses `steps()` instead of smooth curves. Nothing loops: what plays by itself ends in under five seconds.
+
+- **Portrait:** the eyes look at the pointer and blink on load and on click (`src/scripts/motion.ts`).
+- **Timeline:** on load a playhead crosses the four years while the bars grow in order. After that, the pointer moves the playhead: it names the month and the projects active in it get thicker.
+- **Filters:** the rows that stay slide to their new place (View Transitions).
+- **Pixel scenes** (`src/components/pixel-scene.astro`): one drawing per kind of work. Each plays when it comes into view and again under the pointer.
+- **Pages:** the side bar stays, its mark slides to the new link and the page is drawn from left to right. List items are drawn the same way on scroll.
+
+With `prefers-reduced-motion` everything stays in its final state.
+
+## Depth
+
+A hard, unblurred offset of 0.3rem under buttons. Pressing the button closes it.
 
 ## Copy
 

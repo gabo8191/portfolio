@@ -54,9 +54,16 @@ const technologies = [...counts]
     </fieldset>
   </form>
 
-  <div class='timeline__chart' role='radiogroup' aria-label={ui.home.workTitle}>
+  <div
+    class='timeline__chart'
+    role='radiogroup'
+    aria-label={ui.home.workTitle}
+    data-months={MONTH_COUNT}
+    data-first-year={FIRST_YEAR}
+  >
     <div class='timeline__years' aria-hidden='true'>
       {years.map((year) => <span>{year}</span>)}
+      <div class='timeline__head'><b /></div>
     </div>
     {groups.map((group) => (
       <section data-group aria-label={group.name}>
@@ -77,7 +84,12 @@ const technologies = [...counts]
               />
               <span class='timeline__label'>{project.title}</span>
               {project.spans.map((span) => (
-                <span class='timeline__bar' style={`grid-column: ${span.start} / ${span.end}`} />
+                <span
+                  class='timeline__bar'
+                  data-start={span.start}
+                  data-end={span.end}
+                  style={`grid-column: ${span.start} / ${span.end}; --start: ${span.start}`}
+                />
               ))}
             </label>
             <article class='timeline__detail'>
