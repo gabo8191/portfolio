@@ -1,54 +1,51 @@
 ---
-import PageHead from '../../components/page-head.astro';
 import InfoLayout from '../../layouts/InfoLayout.astro';
-import { DEFAULT_LANG, isLang, getUi, localeStaticPaths, type Lang } from '../../i18n';
+import { DEFAULT_LANG, basePath, getUi, isLang, localeStaticPaths, type Lang } from '../../i18n';
 
 export const getStaticPaths = localeStaticPaths;
 
 const lang: Lang = isLang(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LANG;
 const ui = getUi(lang);
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-
 const channels = [
-  { label: ui.common.email, value: 'gabo8191@gmail.com', href: 'mailto:gabo8191@gmail.com', tone: 'cap--yellow', external: false },
-  { label: 'LinkedIn', value: 'in/gabodev8191', href: 'https://linkedin.com/in/gabodev8191/', tone: 'cap--pink', external: true },
-  { label: 'GitHub', value: 'gabo8191', href: 'https://github.com/gabo8191', tone: '', external: true },
-  { label: 'X / Twitter', value: '@gcastillo8191', href: 'https://twitter.com/gcastillo8191', tone: '', external: true },
+  { label: ui.common.email, value: 'gabo8191@gmail.com', href: 'mailto:gabo8191@gmail.com', external: false },
+  { label: 'LinkedIn', value: 'in/gabodev8191', href: 'https://linkedin.com/in/gabodev8191/', external: true },
+  { label: 'GitHub', value: 'gabo8191', href: 'https://github.com/gabo8191', external: true },
+  { label: 'X', value: '@gcastillo8191', href: 'https://twitter.com/gcastillo8191', external: true },
 ];
 ---
 
-<InfoLayout title={ui.contact.title} description={ui.contact.description}>
-  <PageHead slot='head' index={ui.contact.index} title={ui.contact.heading} tone='blue'>
-    <p>{ui.contact.intro}</p>
-  </PageHead>
-
-  <section aria-label={ui.contact.channelsLabel}>
-    <div class='contact-grid'>
-      {channels.map((channel) => (
-        <a
-          class:list={['contact-card block', channel.tone]}
-          href={channel.href}
-          target={channel.external ? '_blank' : undefined}
-          rel={channel.external ? 'noopener noreferrer' : undefined}
-        >
-          <span class='mono'>{channel.label}</span>
-          <strong>{channel.value}</strong>
-          {channel.external && <span class='sr-only'>{ui.common.opensInNewTab}</span>}
+<InfoLayout
+  title={ui.contact.title}
+  description={ui.contact.description}
+  heading={ui.contact.heading}
+  intro={ui.contact.intro}
+  tone='pink'
+>
+  <section class='section' aria-label={ui.contact.channelsLabel}>
+    <div class='shell'>
+      <dl class='channels'>
+        {channels.map((channel) => (
+          <div>
+            <dt>{channel.label}</dt>
+            <dd class='title'>
+              <a
+                href={channel.href}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noopener noreferrer' : undefined}
+              >
+                {channel.value}{channel.external && <span class='sr-only'>{ui.common.opensInNewTab}</span>}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div class='actions channels__more'>
+        <a class='btn' href={`${basePath()}/${ui.contact.cvFile}`} target='_blank' rel='noopener noreferrer'>
+          {ui.contact.cvButton}<span class='sr-only'>{ui.common.opensInNewTab}</span>
         </a>
-      ))}
+        <p>{ui.contact.note}</p>
+      </div>
     </div>
-  </section>
-
-  <section class='about-section' aria-labelledby='cv-title'>
-    <h2 id='cv-title' class='h2'>{ui.contact.cvTitle}</h2>
-    <div class='hero__actions'>
-      <a class='btn btn--ink' href={`${base}${ui.contact.cvFile}`} target='_blank' rel='noopener noreferrer'>
-        {ui.contact.cvButton}<span class='sr-only'>{ui.common.opensInNewTab}</span>
-      </a>
-    </div>
-    <p class='mono muted about-note'>{ui.contact.note}</p>
   </section>
 </InfoLayout>

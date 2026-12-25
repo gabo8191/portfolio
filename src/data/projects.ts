@@ -1,6 +1,6 @@
 // Catálogo único de proyectos. La página solo presenta; los datos viven aquí
-// para que el mapa de áreas, los destacados y el índice lean siempre lo mismo.
-// El contenido va en inglés porque el sitio entero está en inglés.
+// para que los destacados y el índice lean siempre lo mismo. El contenido va en
+// inglés; la capa en español está en src/i18n/content-es.ts.
 
 export type AreaId =
   | 'apps'
@@ -23,7 +23,6 @@ export type Project = {
   liveUrl?: string;
   /** Solo los destacados llevan narrativa larga. */
   featured?: {
-    emoji: string;
     tagline: string;
     problem: string;
     approach: string;
@@ -34,48 +33,32 @@ export type Project = {
 export type Area = {
   id: AreaId;
   label: string;
-  /** Descripción corta que acompaña al clúster en el mapa. */
-  blurb: string;
-  /** Flat "Hard Copy" fill; every dot also gets an ink stroke, so contrast holds. */
-  color: string;
 };
 
 export const AREAS: Area[] = [
   {
     id: 'data',
     label: 'Data & AI',
-    blurb: 'Pipelines, models and analysis',
-    color: '#ffd93d',
   },
   {
     id: 'backend',
     label: 'Backend & APIs',
-    blurb: 'Microservices, messaging and APIs',
-    color: '#2f5bff',
   },
   {
     id: 'apps',
     label: 'Apps & Open Source',
-    blurb: 'Products I maintain in the open',
-    color: '#ff6fb5',
   },
   {
     id: 'web',
     label: 'Web & Mobile',
-    blurb: 'PWAs, offline-first and mobile',
-    color: '#3ddc97',
   },
   {
     id: 'infra',
     label: 'DevOps & Infra',
-    blurb: 'Containers, virtualization and servers',
-    color: '#ff8a3d',
   },
   {
     id: 'security',
     label: 'Security',
-    blurb: 'Cryptography and threat analysis',
-    color: '#0d0d0d',
   },
 ];
 
@@ -90,12 +73,11 @@ export const PROJECTS: Project[] = [
     technologies: ['Rust', 'Tauri 2', 'React', 'TypeScript', 'SQLite'],
     githubUrl: 'https://github.com/gabo8191/TomoReader',
     featured: {
-      emoji: '📚',
       tagline: 'Desktop comic & manga reader',
       problem:
         'Desktop CBR/CBZ readers are either heavy, forget where you left off, or burn your eyes during long sessions.',
       approach:
-        'A Rust core handles archive extraction and paging without blocking the UI, with the library persisted in SQLite and organised into pockets. The interface is React on Tauri 2, with themes built for reading at night — sepia, dark and OLED.',
+        'A Rust core handles archive extraction and paging without blocking the UI, with the library persisted in SQLite and organised into pockets. The interface is React on Tauri 2, with themes built for reading at night: sepia, dark and OLED.',
       outcome:
         'A cross-platform desktop app that resumes reading where you stopped and keeps the library organised without relying on any external service.',
     },
@@ -109,8 +91,7 @@ export const PROJECTS: Project[] = [
     technologies: ['React', 'Vite', 'TypeScript', 'Tailwind'],
     githubUrl: 'https://github.com/gabo8191/CV-Maker',
     featured: {
-      emoji: '📄',
-      tagline: 'Elegant résumé builder',
+      tagline: 'Résumé builder',
       problem:
         'Keeping a CV in LaTeX gives a flawless result but locks out anyone unwilling to fight the syntax.',
       approach:
@@ -128,7 +109,6 @@ export const PROJECTS: Project[] = [
     technologies: ['Python', 'Anki', 'Add-on'],
     githubUrl: 'https://github.com/gabo8191/AutoTranslate-Anki',
     featured: {
-      emoji: '🗣️',
       tagline: 'Anki add-on for vocabulary',
       problem:
         'Capturing vocabulary on the go is easy; translating every card by hand afterwards is what makes people abandon the deck.',
@@ -149,12 +129,11 @@ export const PROJECTS: Project[] = [
     technologies: ['Python', 'scikit-learn', 'Pandas'],
     githubUrl: 'https://github.com/gabo8191/ML-Algorithms',
     featured: {
-      emoji: '📊',
       tagline: 'End-to-end machine learning pipeline',
       problem:
         'Picking an algorithm out of habit is the fastest way to get a model that looks good on paper and fails in production.',
       approach:
-        'A full pipeline over one operational dataset: preparation, feature engineering and a comparison of six algorithms — logistic regression, decision trees, KNN and others — all evaluated under the same protocol.',
+        'A full pipeline over one operational dataset: preparation, feature engineering and a comparison of six algorithms (logistic regression, decision trees, KNN and others), all evaluated under the same protocol.',
       outcome:
         'A reproducible comparison showing what each family of models buys you and at what cost, instead of a single model with nothing to contrast it against.',
     },
@@ -162,18 +141,17 @@ export const PROJECTS: Project[] = [
   {
     slug: 'nlp-reglamento',
     date: '2025-10',
-    title: 'NLP — Regulations Classifier',
+    title: 'NLP regulations classifier',
     summary: 'Classifies sections of a regulation PDF into predefined categories',
     area: 'data',
     technologies: ['Python', 'NLP', 'scikit-learn'],
     githubUrl: 'https://github.com/gabo8191/NLP-Reglamento',
     featured: {
-      emoji: '🧾',
       tagline: 'Document classification from raw PDFs',
       problem:
         'A long regulation in PDF is unstructured text: finding which article applies to a given case means reading the whole thing.',
       approach:
-        'A system that ingests the PDFs, extracts and normalises the text — cleaning, tokenisation, stopword removal — and classifies each section into predefined categories with scikit-learn.',
+        'A system that ingests the PDFs, extracts and normalises the text (cleaning, tokenisation, stopword removal) and classifies each section into predefined categories with scikit-learn.',
       outcome:
         'The document goes from a wall of text to a structure you can query by category.',
     },
@@ -191,7 +169,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'knn-titanic',
     date: '2025-09',
-    title: 'KNN — Titanic',
+    title: 'KNN on Titanic',
     summary: 'K-Nearest Neighbors on the Titanic dataset, cleaning to evaluation',
     area: 'data',
     technologies: ['Python', 'scikit-learn'],
@@ -227,12 +205,11 @@ export const PROJECTS: Project[] = [
     technologies: ['Go', 'Gin', 'Redis', 'Microservices'],
     githubUrl: 'https://github.com/gabo8191/Project-Software-Engineering',
     featured: {
-      emoji: '🧩',
       tagline: 'Polyglot microservices architecture',
       problem:
         'Real distributed systems are rarely written in a single language, and microservice theory gets interesting exactly when different stacks have to talk to each other.',
       approach:
-        'Three independent services, each on the stack that suits it — authentication in Go with Gin and Redis for sessions and tokens — coordinated by a central API Gateway with automatic service discovery.',
+        'Three independent services, each on the stack that suits it (authentication in Go with Gin and Redis for sessions and tokens), coordinated by a central API Gateway with automatic service discovery.',
       outcome:
         'A working testbed where service discovery, gateway routing and specialised databases coexist in one system.',
     },
@@ -307,7 +284,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'almendros-mobile',
     date: '2025-06',
-    title: 'Almendros — Orders Mobile App',
+    title: 'Almendros, orders mobile app',
     summary:
       'React Native app with document-based login and synced order history',
     area: 'web',
@@ -411,9 +388,3 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/gabo8191/phising-explorer',
   },
 ];
-
-export const FEATURED = PROJECTS.filter((p) => p.featured);
-
-export function countByArea(areaId: AreaId): number {
-  return PROJECTS.filter((p) => p.area === areaId).length;
-}

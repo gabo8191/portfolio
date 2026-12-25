@@ -1,7 +1,7 @@
 ---
-import LoadingIndicator from 'astro-loading-indicator/component';
 import { Font } from 'astro:assets';
-import { ClientRouter } from 'astro:transitions';
+import Footer from '../components/footer.astro';
+import SiteHeader from '../components/site-header.astro';
 import '../styles/global.css';
 import {
   DEFAULT_LANG,
@@ -170,7 +170,7 @@ const jsonLd = {
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1' />
-    <meta name='theme-color' content='#ffd93d' />
+    <meta name='theme-color' content='#0d0d0d' />
     <link rel='icon' type='image/svg+xml' href={`${base}favicon.svg`} />
     <link rel='canonical' href={canonical} />
     {alternates.map((alternate) => (
@@ -218,13 +218,11 @@ const jsonLd = {
 
     <Font cssVariable='--font-archivo-black' preload />
     <Font cssVariable='--font-space-grotesk' preload />
-    <Font cssVariable='--font-jetbrains-mono' />
-    <ClientRouter />
-    <LoadingIndicator color='#ff6fb5' height='4px' />
   </head>
   <body>
     <a href='#main-content' class='skip-link'>{ui.common.skipLink}</a>
-    <slot />
-    <script src='../scripts/reveal.ts'></script>
+    <SiteHeader />
+    <main id='main-content'><slot /></main>
+    <Footer />
   </body>
 </html>

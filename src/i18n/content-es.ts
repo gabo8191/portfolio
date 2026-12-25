@@ -105,13 +105,13 @@ export const PROFESSIONAL_ES: Record<string, ProfessionalEs> = {
   },
 };
 
-export const AREAS_ES: Record<AreaId, { label: string; blurb: string }> = {
-  data: { label: 'Datos e IA', blurb: 'Pipelines, modelos y análisis' },
-  backend: { label: 'Backend y APIs', blurb: 'Microservicios, mensajería y APIs' },
-  apps: { label: 'Apps abiertas', blurb: 'Productos que mantengo en abierto' },
-  web: { label: 'Web y móvil', blurb: 'PWAs, offline-first y móvil' },
-  infra: { label: 'DevOps e infra', blurb: 'Contenedores, virtualización y servidores' },
-  security: { label: 'Seguridad', blurb: 'Criptografía y análisis de amenazas' },
+export const AREAS_ES: Record<AreaId, { label: string }> = {
+  data: { label: 'Datos e IA' },
+  backend: { label: 'Backend y APIs' },
+  apps: { label: 'Apps abiertas' },
+  web: { label: 'Web y móvil' },
+  infra: { label: 'DevOps e infra' },
+  security: { label: 'Seguridad' },
 };
 
 type ProjectEs = {
@@ -136,7 +136,7 @@ export const PROJECTS_ES: Record<string, ProjectEs> = {
   'cv-maker': {
     summary: 'Creador de hojas de vida con vista previa A4 en vivo y exportación a PDF en un clic',
     featured: {
-      tagline: 'Creador de hojas de vida elegante',
+      tagline: 'Creador de hojas de vida',
       problem:
         'Mantener la hoja de vida en LaTeX da un resultado impecable, pero deja fuera a quien no quiere pelear con la sintaxis.',
       approach:
@@ -170,7 +170,7 @@ export const PROJECTS_ES: Record<string, ProjectEs> = {
     },
   },
   'nlp-reglamento': {
-    title: 'NLP — Clasificador de reglamento',
+    title: 'Clasificador de reglamento con NLP',
     summary: 'Clasifica secciones de un reglamento en PDF en categorías predefinidas',
     featured: {
       tagline: 'Clasificación de documentos a partir de PDF sin procesar',
@@ -186,6 +186,7 @@ export const PROJECTS_ES: Record<string, ProjectEs> = {
     summary: 'Clasificador de imágenes con Transfer Learning (EfficientNetB0) y una interfaz web',
   },
   'knn-titanic': {
+    title: 'KNN sobre el Titanic',
     summary: 'K-Nearest Neighbors sobre el dataset del Titanic, de la limpieza a la evaluación',
   },
   'synthetic-data': {
@@ -238,7 +239,7 @@ export const PROJECTS_ES: Record<string, ProjectEs> = {
     summary: 'API REST con OAuth2 mediante Passport, documentada y probada',
   },
   'almendros-mobile': {
-    title: 'Almendros — App móvil de pedidos',
+    title: 'Almendros, app móvil de pedidos',
     summary: 'App en React Native con inicio de sesión por documento e historial de pedidos sincronizado',
   },
   'pouchdb-offline': {

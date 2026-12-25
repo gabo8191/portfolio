@@ -1,9 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
 
 // Dominio y ruta base configurables por entorno. Con un dominio propio bastará con
 // definir SITE_URL=https://tu-dominio.dev y BASE_PATH=/ (ver docs/DOMINIO-PROPIO.md):
@@ -23,12 +21,7 @@ export default defineConfig({
     locales: ['en', 'es'],
     routing: { prefixDefaultLocale: false },
   },
-  vite: {
-    plugins: [tailwindcss()],
-  },
-
   integrations: [
-    react(),
     // Los PDF se indexan como documentos propios y el sitemap solo recoge
     // rutas de páginas, así que los CV se añaden a mano.
     sitemap({
@@ -45,7 +38,7 @@ export default defineConfig({
   ],
 
   experimental: {
-    // "Hard Copy" system (design.md): display, body and mono faces
+    // Display and body faces (design.md)
     fonts: [
       {
         provider: fontProviders.google(),
@@ -58,15 +51,8 @@ export default defineConfig({
         provider: fontProviders.google(),
         name: 'Space Grotesk',
         cssVariable: '--font-space-grotesk',
-        weights: [400, 500, 700],
+        weights: [400, 700],
         fallbacks: ['system-ui', 'sans-serif'],
-      },
-      {
-        provider: fontProviders.google(),
-        name: 'JetBrains Mono',
-        cssVariable: '--font-jetbrains-mono',
-        weights: [500],
-        fallbacks: ['ui-monospace', 'monospace'],
       },
     ],
   },

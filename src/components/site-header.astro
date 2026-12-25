@@ -20,8 +20,7 @@ const switchHref = localePath(other, pagePath);
 <header class='site-header'>
   <div class='shell site-header__inner'>
     <a class='brand' href={localePath(lang)}>
-      <span class='brand__mark' aria-hidden='true'>GC</span>
-      <span class='brand__name'>Gabriel Castillo</span>
+      Gabriel Castillo
     </a>
 
     <nav class='nav' aria-label={ui.nav.main}>
@@ -30,7 +29,7 @@ const switchHref = localePath(other, pagePath);
           {link.label}
         </a>
       ))}
-      <a class='lang-switch' href={switchHref} lang={other} hreflang={other} aria-label={ui.nav.switchLabel}>
+      <a href={switchHref} lang={other} hreflang={other} aria-label={ui.nav.switchLabel}>
         {ui.nav.switchShort}
       </a>
     </nav>
@@ -44,7 +43,7 @@ const switchHref = localePath(other, pagePath);
             {link.label}
           </a>
         ))}
-        <a class='lang-switch' href={switchHref} lang={other} hreflang={other}>
+        <a href={switchHref} lang={other} hreflang={other}>
           {ui.nav.switchLabel}
         </a>
       </nav>

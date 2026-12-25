@@ -1,19 +1,12 @@
 ---
-import RiseText from './rise-text.astro';
+type Props = { title: string; intro: string; tone?: 'yellow' | 'pink' };
 
-type Props = {
-  index: string;
-  title: string;
-  tone?: 'yellow' | 'pink' | 'blue';
-};
-
-const { index, title, tone = 'yellow' } = Astro.props;
+const { title, intro, tone = 'yellow' } = Astro.props;
 ---
 
-<header class:list={['page-head', tone !== 'yellow' && `page-head--${tone}`]}>
-  <div class='shell'>
-    <span class='tag tag--ink'>{index}</span>
-    <h1 aria-label={title}><RiseText text={title} /></h1>
-    <slot />
+<header class={`on-${tone}`}>
+  <div class='shell page-head__inner'>
+    <h1 class='display'>{title}</h1>
+    <p class='lead measure'>{intro}</p>
   </div>
 </header>
