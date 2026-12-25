@@ -50,8 +50,8 @@ const technologies = [...new Set(allTech)]
       </form>
 
       {years.map((year) => (
-        <section class='split split--sticky' data-group>
-          <h3 class='display'>{year}</h3>
+        <section class='split split--year split--sticky' data-group>
+          <h3 class='title'>{year}</h3>
           <ul class='index-list'>
             {PROJECTS.filter((project) => project.date.startsWith(year)).map((project) => (
               <li data-item data-area={project.area} data-tech={project.technologies.join('|')}>
@@ -70,7 +70,7 @@ const technologies = [...new Set(allTech)]
     </div>
   </section>
 
-  <section class='section on-ink' aria-labelledby='featured-title'>
+  <section class='section' aria-labelledby='featured-title'>
     <div class='shell'>
       <h2 id='featured-title' class='title section-head'>{ui.projects.worthTitle}</h2>
       {FEATURED.map((project) => (
@@ -92,7 +92,7 @@ const technologies = [...new Set(allTech)]
     </div>
   </section>
 
-  <aside class='section on-yellow'>
+  <aside class='section'>
     <div class='shell stack'>
       <h2 class='title'>{ui.projects.professionalTitle}</h2>
       <p class='lead measure'>{ui.projects.professionalBody(PROFESSIONAL_PROJECTS.length)}</p>

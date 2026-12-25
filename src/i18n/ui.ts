@@ -26,14 +26,11 @@ const en = {
   },
   nav: {
     main: 'Main navigation',
-    mobile: 'Mobile navigation',
-    menu: 'Menu',
     home: 'Home',
     work: 'Work',
     projects: 'Projects',
     about: 'About',
     contact: 'Contact',
-    switchShort: 'ES',
     switchLabel: 'Leer en español',
   },
   footer: {
@@ -44,10 +41,9 @@ const en = {
     title: 'Gabriel Castillo | Backend & Integration Engineer',
     description:
       'Backend developer in Colombia working on integrations, production support and internal tools with Python/Django, NestJS, Laravel and SQL.',
-    role: 'Backend & Integration Engineer',
+    headline: 'Backend and integrations engineer',
     pitch:
       'I connect systems, build internal tools and trace production incidents through code and data. Over three years with Python/Django, NestJS, Laravel, Java and SQL.',
-    seeWork: 'See my work',
     downloadCv: 'Download CV',
     cvFile: 'cv-en.pdf',
     capsTitle: 'What I do',
@@ -66,18 +62,13 @@ const en = {
       },
     ],
     workTitle: 'What I have worked on',
-    allWork: 'Read it by employer',
     openTitle: 'Public projects',
     exploreProjects: 'Explore all projects',
     openLede:
       'Most professional systems I work on are private. These personal projects show how I approach architecture and product decisions in public.',
     viewRepo: 'View repository',
-    closeTitle: "Let's talk systems",
-    closeBody:
-      'For backend work, an integration that keeps failing or a difficult production issue, write to me directly.',
   },
   log: {
-    company: 'Employer',
     tech: 'Technology',
     all: 'All',
     noMatch: 'No project matches both filters.',
@@ -240,14 +231,11 @@ const es: Ui = {
   },
   nav: {
     main: 'Navegación principal',
-    mobile: 'Navegación móvil',
-    menu: 'Menú',
     home: 'Inicio',
     work: 'Trabajo',
     projects: 'Proyectos',
     about: 'Sobre mí',
     contact: 'Contacto',
-    switchShort: 'EN',
     switchLabel: 'Read in English',
   },
   footer: {
@@ -258,10 +246,9 @@ const es: Ui = {
     title: 'Gabriel Castillo | Ingeniero Backend y de Integraciones',
     description:
       'Desarrollador backend en Colombia: integraciones, soporte de producción y herramientas internas con Python/Django, NestJS, Laravel y SQL.',
-    role: 'Ingeniero Backend y de Integraciones',
+    headline: 'Ingeniero backend y de integraciones',
     pitch:
       'Conecto sistemas, construyo herramientas internas y rastreo incidentes en producción a través del código y los datos. Más de tres años con Python/Django, NestJS, Laravel, Java y SQL.',
-    seeWork: 'Ver mi trabajo',
     downloadCv: 'Descargar hoja de vida',
     cvFile: 'cv-es.pdf',
     capsTitle: 'Qué hago',
@@ -280,18 +267,13 @@ const es: Ui = {
       },
     ],
     workTitle: 'En qué he trabajado',
-    allWork: 'Leerlo por empleador',
     openTitle: 'Proyectos públicos',
     exploreProjects: 'Explorar todos los proyectos',
     openLede:
       'La mayoría de los sistemas profesionales en los que trabajo son privados. Estos proyectos personales muestran, en público, cómo abordo las decisiones de arquitectura y de producto.',
     viewRepo: 'Ver repositorio',
-    closeTitle: 'Hablemos de sistemas',
-    closeBody:
-      'Si necesitas trabajo backend, una integración que sigue fallando o un problema difícil en producción, escríbeme directamente.',
   },
   log: {
-    company: 'Empleador',
     tech: 'Tecnología',
     all: 'Todo',
     noMatch: 'Ningún proyecto cumple los dos filtros.',

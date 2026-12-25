@@ -1,52 +1,34 @@
 ---
-import { DEFAULT_LANG, LOCALES, isLang, localePath, stripLocale, getUi, type Lang } from '../i18n';
+import { DEFAULT_LANG, LOCALES, basePath, isLang, localePath, stripLocale, getUi, type Lang } from '../i18n';
 
 const lang: Lang = isLang(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LANG;
 const ui = getUi(lang);
 const pagePath = stripLocale(Astro.url.pathname);
 const links = [
+  { href: '', label: ui.nav.home },
   { href: '/work', label: ui.nav.work },
   { href: '/projects', label: ui.nav.projects },
   { href: '/about', label: ui.nav.about },
   { href: '/contact', label: ui.nav.contact },
 ];
-const isCurrent = (href: string) => pagePath === href;
 
 // The same page in the other locale, so switching language never loses your place.
 const other = LOCALES.find((code) => code !== lang)!;
-const switchHref = localePath(other, pagePath);
 ---
 
-<header class='site-header'>
-  <div class='shell site-header__inner'>
-    <a class='brand' href={localePath(lang)}>
-      Gabriel Castillo
-    </a>
-
-    <nav class='nav' aria-label={ui.nav.main}>
-      {links.map((link) => (
-        <a href={localePath(lang, link.href)} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-          {link.label}
-        </a>
-      ))}
-      <a href={switchHref} lang={other} hreflang={other} aria-label={ui.nav.switchLabel}>
-        {ui.nav.switchShort}
+<header class='side'>
+  <a class='side__id' href={localePath(lang)}>
+    <img src={`${basePath()}/portrait.png`} alt={ui.meta.avatarAlt} width='236' height='306' />
+    <span>Gabriel<br />Castillo</span>
+  </a>
+  <nav class='side__nav' aria-label={ui.nav.main}>
+    {links.map((link) => (
+      <a href={localePath(lang, link.href)} aria-current={pagePath === link.href ? 'page' : undefined}>
+        {link.label}
       </a>
-    </nav>
-
-    <details class='menu'>
-      <summary>{ui.nav.menu}</summary>
-      <nav class='menu__panel' aria-label={ui.nav.mobile}>
-        <a href={localePath(lang)} aria-current={pagePath === '' ? 'page' : undefined}>{ui.nav.home}</a>
-        {links.map((link) => (
-          <a href={localePath(lang, link.href)} aria-current={isCurrent(link.href) ? 'page' : undefined}>
-            {link.label}
-          </a>
-        ))}
-        <a href={switchHref} lang={other} hreflang={other}>
-          {ui.nav.switchLabel}
-        </a>
-      </nav>
-    </details>
-  </div>
+    ))}
+  </nav>
+  <a class='side__lang' href={localePath(other, pagePath)} lang={other} hreflang={other}>
+    {ui.nav.switchLabel}
+  </a>
 </header>

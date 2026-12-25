@@ -4,7 +4,7 @@ Personal site for my backend, integration, production support and internal tools
 
 ## Content
 
-- **Home:** the full work log, filterable by employer and technology, and links to the CV.
+- **Home:** a timeline of professional projects drawn from their real dates, filterable by technology.
 - **About:** employment history, technical focus and education.
 - **Work:** public descriptions of professional projects. Private source code is not published.
 - **Projects:** personal and open source work, kept separate from employment.
@@ -38,7 +38,7 @@ English is the default and lives at the site root; Spanish lives under `/es/`. E
 | Page layouts (served at `/` in English and `/es/` in Spanish) | `src/pages/[...lang]/*.astro` |
 | Metadata and structured data | `src/layouts/RootLayout.astro` |
 | Visual system (tokens, components) | `src/styles/global.css`, `design.md` |
-| Work log and filters | `src/components/work-log.astro`, `src/scripts/filter.ts` |
+| Timeline and filters | `src/components/work-timeline.astro`, `src/i18n/timeline.ts`, `src/scripts/filter.ts` |
 | Open Graph images (English and Spanish) | `assets/og/og-image.template.svg`, then `npm run og:generate` |
 | Machine-readable profile | `public/llms.txt` |
 | Downloadable general CV | `public/cv-en.pdf`, `public/cv-es.pdf` |

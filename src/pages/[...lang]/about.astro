@@ -12,14 +12,7 @@ const { about } = ui;
 <!-- Source of the copy: the general CV (cv-latex/general), mirrored in src/i18n/ui.ts -->
 <InfoLayout title={about.title} description={about.description} heading={about.heading} intro={about.intro}>
   <section class='section' aria-label={about.introLabel}>
-    <div class='shell split'>
-      <img
-        class='about-portrait'
-        src={`${basePath()}/portrait.png`}
-        alt={ui.meta.avatarAlt}
-        width='236'
-        height='306'
-      />
+    <div class='shell'>
       <div class='stack measure'>
         <p class='lead'>{about.p1}</p>
         <p>{about.p2}</p>
@@ -31,7 +24,7 @@ const { about } = ui;
     </div>
   </section>
 
-  <section class='section on-ink' aria-labelledby='experience-title'>
+  <section class='section' aria-labelledby='experience-title'>
     <div class='shell'>
       <h2 id='experience-title' class='title section-head'>{about.experience}</h2>
       {about.jobs.map((job) => (

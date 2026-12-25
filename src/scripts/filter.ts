@@ -18,6 +18,12 @@ function setup(root: HTMLElement) {
     for (const group of groups) {
       group.hidden = !group.querySelector('[data-item]:not([hidden])');
     }
+    // The timeline always keeps one visible project open
+    const open = root.querySelector<HTMLInputElement>('[data-item] input:checked');
+    if (open?.closest<HTMLElement>('[data-item]')?.hidden) {
+      const next = root.querySelector<HTMLInputElement>('[data-item]:not([hidden]) input');
+      if (next) next.checked = true;
+    }
     if (empty) empty.hidden = items.some((item) => !item.hidden);
   };
 

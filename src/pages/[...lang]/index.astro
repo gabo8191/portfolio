@@ -1,8 +1,8 @@
 ---
-import WorkLog from '../../components/work-log.astro';
+import WorkTimeline from '../../components/work-timeline.astro';
 import RootLayout from '../../layouts/RootLayout.astro';
 import { getProjects } from '../../i18n/data';
-import { DEFAULT_LANG, basePath, getUi, isLang, localePath, localeStaticPaths, type Lang } from '../../i18n';
+import { DEFAULT_LANG, getUi, isLang, localePath, localeStaticPaths, type Lang } from '../../i18n';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -19,59 +19,37 @@ const publicProjects = ['tomoreader', 'polyglot-microservices', 'cv-maker'].map(
 ---
 
 <RootLayout title={home.title} description={home.description}>
-  <section class='hero on-yellow' aria-labelledby='home-title'>
-    <div class='shell hero__inner'>
-      <h1 id='home-title' class='display hero__name'>Gabriel<br />Castillo</h1>
-      <div class='hero__copy'>
-        <p class='strong'>{home.role}</p>
-        <p class='lead'>{home.pitch}</p>
-        <div class='actions'>
-          <a class='btn' href='#work'>{home.seeWork}</a>
-          <a class='link' href={`${basePath()}/${home.cvFile}`} target='_blank' rel='noopener noreferrer'>
-            {home.downloadCv}<span class='sr-only'>{ui.common.opensInNewTab}</span>
-          </a>
-        </div>
-      </div>
-      <img
-        class='hero__portrait'
-        src={`${basePath()}/portrait.png`}
-        alt={ui.meta.avatarAlt}
-        width='236'
-        height='306'
-      />
-    </div>
-  </section>
+  <header class='shell intro'>
+    <h1 class='display'>{home.headline}</h1>
+    <p class='lead'>{home.pitch}</p>
+  </header>
 
-  <section id='work' class='section on-ink' aria-labelledby='work-title'>
+  <section class='section' aria-labelledby='work-title'>
     <div class='shell'>
-      <div class='section-head'>
-        <h2 id='work-title' class='title'>{home.workTitle}</h2>
-        <a class='link' href={localePath(lang, '/work')}>{home.allWork}</a>
-      </div>
-      <WorkLog lang={lang} />
+      <h2 id='work-title' class='title'>{home.workTitle}</h2>
+      <WorkTimeline lang={lang} />
     </div>
   </section>
 
   <section class='section' aria-labelledby='caps-title'>
     <div class='shell'>
-      <h2 id='caps-title' class='sr-only'>{home.capsTitle}</h2>
-      {home.capabilities.map((capability) => (
-        <article class='split'>
-          <h3 class='title'>{capability.title}</h3>
-          <p class='lead measure'>{capability.body}</p>
-        </article>
-      ))}
+      <h2 id='caps-title' class='title section-head'>{home.capsTitle}</h2>
+      <div class='columns'>
+        {home.capabilities.map((capability) => (
+          <article>
+            <h3 class='strong'>{capability.title}</h3>
+            <p>{capability.body}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class='section section--joined' aria-labelledby='open-title'>
-    <div class='shell split split--sticky'>
-      <div class='stack'>
-        <h2 id='open-title' class='title'>{home.openTitle}</h2>
-        <p class='measure'>{home.openLede}</p>
-        <a class='btn' href={localePath(lang, '/projects')}>{home.exploreProjects}</a>
-      </div>
-      <ul class='projects'>
+  <section class='section' aria-labelledby='open-title'>
+    <div class='shell stack'>
+      <h2 id='open-title' class='title'>{home.openTitle}</h2>
+      <p class='measure'>{home.openLede}</p>
+      <ul class='columns'>
         {publicProjects.map((project) => (
           <li>
             <h3 class='strong'>{project.title}</h3>
@@ -82,14 +60,7 @@ const publicProjects = ['tomoreader', 'polyglot-microservices', 'cv-maker'].map(
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class='section on-yellow' aria-labelledby='close-title'>
-    <div class='shell stack'>
-      <h2 id='close-title' class='display'>{home.closeTitle}</h2>
-      <p class='lead measure'>{home.closeBody}</p>
-      <a class='btn' href='mailto:gabo8191@gmail.com'>gabo8191@gmail.com</a>
+      <a class='btn' href={localePath(lang, '/projects')}>{home.exploreProjects}</a>
     </div>
   </section>
 </RootLayout>

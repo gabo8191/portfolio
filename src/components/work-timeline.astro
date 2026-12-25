@@ -1,0 +1,103 @@
+---
+import { EMPLOYERS, PROFESSIONAL_PROJECTS } from '../data/professional';
+import { getProfessionalProjects } from '../i18n/data';
+import { getUi, type Lang } from '../i18n';
+import { FIRST_YEAR, LAST_YEAR, MONTH_COUNT, parsePeriod } from '../i18n/timeline';
+
+type Props = { lang: Lang };
+
+const { lang } = Astro.props;
+const ui = getUi(lang);
+
+const projects = getProfessionalProjects(lang).map((project) => {
+  const source = PROFESSIONAL_PROJECTS.find((item) => item.title === project.key);
+  if (!source?.period) throw new Error(`Missing period: ${project.key}`);
+  const spans = parsePeriod(source.period);
+  return {
+    ...project,
+    spans,
+    // The label goes on the side of the bar with more room
+    side: spans[0].start > MONTH_COUNT * 0.4 ? 'before' : 'after',
+    from: spans[0].start,
+    to: spans[spans.length - 1].end,
+  };
+});
+const groups = EMPLOYERS.map((employer) => ({
+  name: employer.name,
+  items: projects.filter((project) => project.company === employer.name),
+}));
+const years = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, index) => FIRST_YEAR + index);
+
+const MIN_PROJECTS = 3;
+const counts = new Map<string, number>();
+for (const tech of projects.flatMap((project) => project.technologies)) {
+  counts.set(tech, (counts.get(tech) ?? 0) + 1);
+}
+const technologies = [...counts]
+  .filter(([, count]) => count >= MIN_PROJECTS)
+  .sort((a, b) => b[1] - a[1])
+  .map(([tech]) => tech);
+---
+
+<div class='timeline' data-filterable style={`--months: ${MONTH_COUNT}; --years: ${years.length}`}>
+  <form class='filters'>
+    <fieldset>
+      <legend class='sr-only'>{ui.log.tech}</legend>
+      <div class='filters__options'>
+        {['', ...technologies].map((option) => (
+          <label>
+            <input type='radio' name='tech' value={option} checked={option === ''} />
+            {option || ui.log.all}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+
+  <div class='timeline__chart' role='radiogroup' aria-label={ui.home.workTitle}>
+    <div class='timeline__years' aria-hidden='true'>
+      {years.map((year) => <span>{year}</span>)}
+    </div>
+    {groups.map((group) => (
+      <section data-group aria-label={group.name}>
+        <h3>{group.name}</h3>
+        {group.items.map((project) => (
+          <div
+            class='timeline__item'
+            data-item
+            data-tech={project.technologies.join('|')}
+          >
+            <label class='timeline__row' data-side={project.side} style={`--from: ${project.from}; --to: ${project.to}`}>
+              <input
+                type='radio'
+                name='project'
+                value={project.key}
+                checked={project.key === projects[0].key}
+                class='sr-only'
+              />
+              <span class='timeline__label'>{project.title}</span>
+              {project.spans.map((span) => (
+                <span class='timeline__bar' style={`grid-column: ${span.start} / ${span.end}`} />
+              ))}
+            </label>
+            <article class='timeline__detail'>
+              <h4 class='title'>{project.title}</h4>
+              <p>{project.company}<br />{project.period}</p>
+              <p>{project.description}</p>
+              <p class='muted'>{project.technologies.join(', ')}</p>
+              {project.liveUrl && (
+                <a class='link' href={project.liveUrl} target='_blank' rel='noopener noreferrer'>
+                  {ui.work.viewLive}<span class='sr-only'>{ui.common.opensInNewTab}</span>
+                </a>
+              )}
+            </article>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../scripts/filter';
+</script>
