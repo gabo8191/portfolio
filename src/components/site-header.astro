@@ -1,11 +1,11 @@
 ---
-import { DEFAULT_LANG, LOCALES, basePath, isLang, localePath, stripLocale, getUi, type Lang } from '../i18n';
+import Portrait from './portrait.astro';
+import { DEFAULT_LANG, LOCALES, isLang, localePath, stripLocale, getUi, type Lang } from '../i18n';
 
 const lang: Lang = isLang(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LANG;
 const ui = getUi(lang);
 const pagePath = stripLocale(Astro.url.pathname);
 const links = [
-  { href: '', label: ui.nav.home },
   { href: '/work', label: ui.nav.work },
   { href: '/projects', label: ui.nav.projects },
   { href: '/about', label: ui.nav.about },
@@ -16,29 +16,19 @@ const links = [
 const other = LOCALES.find((code) => code !== lang)!;
 ---
 
-<header class='side'>
-  <a class='side__id' href={localePath(lang)}>
-    <span class='portrait'>
-      <img src={`${basePath()}/portrait.png`} alt={ui.meta.avatarAlt} width='236' height='306' />
-      {/* Eyes drawn over the picture so they can look around and blink */}
-      <svg viewBox='0 0 236 306' aria-hidden='true' shape-rendering='crispEdges'>
-        <path fill='#000' d='M31 94h7v20h-7zM87 94h7v20h-7z' />
-        <path class='portrait__glint' fill='#fff' d='M37 95h6v18h-6zM93 95h6v18h-6z' />
-        <path class='portrait__lid' fill='#d9ad79' d='M31 82h20v25H31zM87 82h20v25H87z' />
-      </svg>
-    </span>
-    <span>Gabriel<br />Castillo</span>
+<header class='bar'>
+  <a class='bar__id' href={localePath(lang)}>
+    <Portrait alt='' />
+    <span>Gabriel Castillo</span>
   </a>
-  <nav class='side__nav' aria-label={ui.nav.main}>
+  <nav class='bar__nav' aria-label={ui.nav.main}>
     {links.map((link) => (
       <a href={localePath(lang, link.href)} aria-current={pagePath === link.href ? 'page' : undefined}>
         {link.label}
       </a>
     ))}
   </nav>
-  <a class='side__lang' href={localePath(other, pagePath)} lang={other} hreflang={other}>
-    {ui.nav.switchLabel}
-  </a>
+  <a class='bar__lang' href={localePath(other, pagePath)} lang={other} hreflang={other}>{ui.nav.switchLabel}</a>
 </header>
 
 <script>

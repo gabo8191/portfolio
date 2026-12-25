@@ -1,0 +1,17 @@
+---
+import { basePath } from '../i18n';
+
+type Props = { alt: string };
+
+const { alt } = Astro.props;
+---
+
+<span class='portrait'>
+  <img src={`${basePath()}/portrait.png`} alt={alt} width='236' height='306' />
+  {/* Eyes drawn over the picture so they can look around and blink */}
+  <svg viewBox='0 0 236 306' aria-hidden='true' shape-rendering='crispEdges'>
+    <path fill='#000' d='M31 94h7v20h-7zM87 94h7v20h-7z' />
+    <path class='portrait__glint' fill='#fff' d='M37 95h6v18h-6zM93 95h6v18h-6z' />
+    <path class='portrait__lid' fill='#d9ad79' d='M31 82h20v25H31zM87 82h20v25H87z' />
+  </svg>
+</span>

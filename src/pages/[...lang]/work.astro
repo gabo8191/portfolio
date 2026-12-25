@@ -1,4 +1,5 @@
 ---
+import WorkTimeline from '../../components/work-timeline.astro';
 import InfoLayout from '../../layouts/InfoLayout.astro';
 import { getEmployers, getProfessionalProjects } from '../../i18n/data';
 import { DEFAULT_LANG, getUi, isLang, localePath, localeStaticPaths, type Lang } from '../../i18n';
@@ -17,6 +18,12 @@ const PROFESSIONAL_PROJECTS = getProfessionalProjects(lang);
   heading={ui.work.heading}
   intro={ui.work.intro(PROFESSIONAL_PROJECTS.length)}
 >
+  <section class='section' aria-label={ui.work.heading}>
+    <div class='shell'>
+      <WorkTimeline lang={lang} />
+    </div>
+  </section>
+
   <div class='section'>
     <div class='shell'>
       {EMPLOYERS.map((employer) => (

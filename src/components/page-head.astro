@@ -4,7 +4,9 @@ type Props = { title: string; intro: string };
 const { title, intro } = Astro.props;
 ---
 
-<header class='shell page-head'>
-  <h1 class='display'>{title}</h1>
-  <p class='lead measure'>{intro}</p>
+<header class='page-head'>
+  <div class='shell'>
+    <h1 class='display'>{title}</h1>
+    <p class='lead measure'>{intro}</p>
+  </div>
 </header>

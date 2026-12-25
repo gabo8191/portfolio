@@ -26,7 +26,6 @@ const en = {
   },
   nav: {
     main: 'Main navigation',
-    home: 'Home',
     work: 'Work',
     projects: 'Projects',
     about: 'About',
@@ -34,6 +33,7 @@ const en = {
     switchLabel: 'Leer en español',
   },
   footer: {
+    call: 'Write to me',
     tagline: 'Gabriel Castillo, backend and integrations. Tunja, Colombia.',
     nav: 'Footer navigation',
   },
@@ -61,7 +61,6 @@ const en = {
         body: 'Practical software teams use every day: estimation tools, inventory platforms, reports, queued exports and admin panels.',
       },
     ],
-    workTitle: 'What I have worked on',
     openTitle: 'Public projects',
     exploreProjects: 'Explore all projects',
     openLede:
@@ -231,7 +230,6 @@ const es: Ui = {
   },
   nav: {
     main: 'Navegación principal',
-    home: 'Inicio',
     work: 'Trabajo',
     projects: 'Proyectos',
     about: 'Sobre mí',
@@ -239,6 +237,7 @@ const es: Ui = {
     switchLabel: 'Read in English',
   },
   footer: {
+    call: 'Escríbeme',
     tagline: 'Gabriel Castillo, backend e integraciones. Tunja, Colombia.',
     nav: 'Navegación del pie de página',
   },
@@ -266,7 +265,6 @@ const es: Ui = {
         body: 'Software práctico que los equipos usan a diario: herramientas de estimación, plataformas de inventario, reportes, exportaciones en cola y paneles de administración.',
       },
     ],
-    workTitle: 'En qué he trabajado',
     openTitle: 'Proyectos públicos',
     exploreProjects: 'Explorar todos los proyectos',
     openLede:

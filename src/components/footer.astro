@@ -6,17 +6,20 @@ const ui = getUi(lang);
 ---
 
 <footer class='foot'>
-  <p>{ui.footer.tagline}</p>
-  <nav class='actions' aria-label={ui.footer.nav}>
-    <a class='link' href='mailto:gabo8191@gmail.com'>{ui.common.email}</a>
-    <a class='link' href='https://linkedin.com/in/gabodev8191' target='_blank' rel='noopener noreferrer'>
-      {ui.common.linkedin}<span class='sr-only'>{ui.common.opensInNewTab}</span>
-    </a>
-    <a class='link' href='https://github.com/gabo8191' target='_blank' rel='noopener noreferrer'>
-      {ui.common.github}<span class='sr-only'>{ui.common.opensInNewTab}</span>
-    </a>
-    <a class='link' href={`${basePath()}/${ui.home.cvFile}`} target='_blank' rel='noopener noreferrer'>
-      {ui.home.downloadCv}<span class='sr-only'>{ui.common.opensInNewTab}</span>
-    </a>
-  </nav>
+  <div class='shell'>
+    <p class='display'>{ui.footer.call}</p>
+    <a class='title foot__mail' href='mailto:gabo8191@gmail.com'>gabo8191@gmail.com</a>
+    <nav class='actions' aria-label={ui.footer.nav}>
+      <a class='link' href='https://linkedin.com/in/gabodev8191' target='_blank' rel='noopener noreferrer'>
+        {ui.common.linkedin}<span class='sr-only'>{ui.common.opensInNewTab}</span>
+      </a>
+      <a class='link' href='https://github.com/gabo8191' target='_blank' rel='noopener noreferrer'>
+        {ui.common.github}<span class='sr-only'>{ui.common.opensInNewTab}</span>
+      </a>
+      <a class='link' href={`${basePath()}/${ui.home.cvFile}`} target='_blank' rel='noopener noreferrer'>
+        {ui.home.downloadCv}<span class='sr-only'>{ui.common.opensInNewTab}</span>
+      </a>
+    </nav>
+    <p>{ui.footer.tagline}</p>
+  </div>
 </footer>

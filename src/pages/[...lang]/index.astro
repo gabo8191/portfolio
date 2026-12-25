@@ -1,8 +1,10 @@
 ---
+import Level from '../../components/level.astro';
 import PixelScene from '../../components/pixel-scene.astro';
-import WorkTimeline from '../../components/work-timeline.astro';
+import Portrait from '../../components/portrait.astro';
 import RootLayout from '../../layouts/RootLayout.astro';
 import { getProjects } from '../../i18n/data';
+import { LEVEL } from '../../i18n/level';
 import { DEFAULT_LANG, getUi, isLang, localePath, localeStaticPaths, type Lang } from '../../i18n';
 
 export const getStaticPaths = localeStaticPaths;
@@ -23,44 +25,45 @@ const publicProjects = ['tomoreader', 'polyglot-microservices', 'cv-maker'].map(
 ---
 
 <RootLayout title={home.title} description={home.description}>
-  <header class='shell intro'>
-    <h1 class='display'>{home.headline}</h1>
-    <p class='lead'>{home.pitch}</p>
+  <header class='hero'>
+    <div class='hero__copy'>
+      <h1 class='display'>{home.headline}</h1>
+      <p class='lead'>{home.pitch}</p>
+      <a class='btn' href='#level'>{LEVEL[lang].start}</a>
+    </div>
+    <Portrait alt={ui.meta.avatarAlt} />
   </header>
 
-  <section class='section' aria-labelledby='work-title'>
-    <div class='shell'>
-      <h2 id='work-title' class='title'>{home.workTitle}</h2>
-      <WorkTimeline lang={lang} />
-    </div>
-  </section>
+  <Level lang={lang} />
 
-  <section class='section' aria-labelledby='caps-title'>
+  <section class='caps' aria-labelledby='caps-title'>
     <div class='shell'>
-      <h2 id='caps-title' class='title section-head'>{home.capsTitle}</h2>
-      <div class='columns'>
-        {home.capabilities.map((capability, index) => (
-          <article>
-            <PixelScene kind={SCENES[index]} />
-            <h3 class='strong'>{capability.title}</h3>
-            <p>{capability.body}</p>
-          </article>
-        ))}
-      </div>
+      <h2 id='caps-title' class='display'>{home.capsTitle}</h2>
+      {home.capabilities.map((capability, index) => (
+        <article class='cap'>
+          <PixelScene kind={SCENES[index]} />
+          <div class='stack'>
+            <h3 class='title'>{capability.title}</h3>
+            <p class='lead'>{capability.body}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class='section' aria-labelledby='open-title'>
-    <div class='shell stack'>
-      <h2 id='open-title' class='title'>{home.openTitle}</h2>
-      <p class='measure'>{home.openLede}</p>
-      <ul class='columns'>
+    <div class='shell'>
+      <h2 id='open-title' class='display'>{home.openTitle}</h2>
+      <p class='lead measure'>{home.openLede}</p>
+      <ul class='carts'>
         {publicProjects.map((project) => (
           <li>
-            <h3 class='strong'>{project.title}</h3>
-            <p>{project.featured!.approach}</p>
-            <a class='link' href={project.githubUrl} target='_blank' rel='noopener noreferrer'>
-              {home.viewRepo}<span class='sr-only'> {project.title}{ui.common.opensInNewTab}</span>
+            <a class='cart' href={project.githubUrl} target='_blank' rel='noopener noreferrer'>
+              <span class='cart__label'>
+                <span class='title'>{project.title}</span>
+              </span>
+              <span>{project.featured!.tagline}</span>
+              <strong>{home.viewRepo}<span class='sr-only'>{ui.common.opensInNewTab}</span></strong>
             </a>
           </li>
         ))}

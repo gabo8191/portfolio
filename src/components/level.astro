@@ -1,0 +1,38 @@
+---
+import { LEVEL } from '../i18n/level';
+import type { Lang } from '../i18n';
+
+type Props = { lang: Lang };
+
+const copy = LEVEL[Astro.props.lang];
+---
+
+{/* Without motion or JavaScript this is a drawing followed by the full list (global.css) */}
+<section id='level' class='level' data-level aria-label={copy.name}>
+  <div class='level__stage'>
+    <canvas class='level__world' aria-hidden='true'></canvas>
+    <p class='level__year display' data-year aria-hidden='true'>{copy.stations[0].year}</p>
+    <ol class='level__stations'>
+      {copy.stations.map((station, index) => (
+        <li data-machine={station.machine} data-when={station.year} data-on={index === 0 ? '' : undefined}>
+          <h2 class='title'>{station.title}</h2>
+          <p class='lead'>{station.body}</p>
+          <p><strong>{station.year}, {station.where}</strong></p>
+        </li>
+      ))}
+    </ol>
+    <div class='level__pad'>
+      <button type='button' data-step='-1'>{copy.previous}</button>
+      <div class='level__jumps'>
+        {copy.stations.map((station) => (
+          <button type='button' data-jump><span class='sr-only'>{station.title}</span></button>
+        ))}
+      </div>
+      <button type='button' data-step='1'>{copy.next}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/level';
+</script>
