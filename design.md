@@ -6,13 +6,12 @@ The site shows two things first: who Gabriel is and what he has worked on. Every
 
 | Token | Value | Use |
 |---|---|---|
-| `--yellow` | `#ffd93d` | First screen, selected filter, open row |
+| `--yellow` | `#ffd93d` | First screen, page heads, closing, selected filter, open row |
 | `--ink` | `#0d0d0d` | Text, header, work log background, buttons |
 | `--paper` | `#fffdf5` | Reading background, text on ink |
 | `--muted` | `#45443f` | Secondary text on paper |
-| `--pink` | `#ff6fb5` | Contact only: home closing and contact page |
 
-Contrast: ink on yellow 14:1, ink on pink 7.6:1, muted on paper 9:1.
+Yellow is the only accent. Contrast: ink on yellow 14:1, muted on paper 9:1.
 
 ## Type
 
@@ -32,7 +31,7 @@ Contrast: ink on yellow 14:1, ink on pink 7.6:1, muted on paper 9:1.
 
 ## Motion
 
-Only as an answer to an action, 150 ms: hover and selected colors, and the cross-fade between pages. Nothing moves on load, on scroll or on a timer. `prefers-reduced-motion` turns it off.
+Only as an answer to an action, 150 to 180 ms: hover and selected colors, the detail of an opened row and the cross-fade between pages. Nothing moves on load, on scroll or on a timer. `prefers-reduced-motion` turns it off.
 
 ## Copy
 

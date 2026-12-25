@@ -1,10 +1,10 @@
 ---
-type Props = { title: string; intro: string; tone?: 'yellow' | 'pink' };
+type Props = { title: string; intro: string };
 
-const { title, intro, tone = 'yellow' } = Astro.props;
+const { title, intro } = Astro.props;
 ---
 
-<header class={`on-${tone}`}>
+<header class='on-yellow'>
   <div class='shell page-head__inner'>
     <h1 class='display'>{title}</h1>
     <p class='lead measure'>{intro}</p>

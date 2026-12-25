@@ -7,13 +7,12 @@ type Props = {
   description: string;
   heading: string;
   intro: string;
-  tone?: 'yellow' | 'pink';
 };
 
-const { title, description, heading, intro, tone } = Astro.props;
+const { title, description, heading, intro } = Astro.props;
 ---
 
 <RootLayout title={title} description={description}>
-  <PageHead title={heading} intro={intro} tone={tone} />
+  <PageHead title={heading} intro={intro} />
   <slot />
 </RootLayout>

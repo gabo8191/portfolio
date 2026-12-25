@@ -1,11 +1,10 @@
-/* Rules and contrast ratios live in design.md. Ink on yellow 14:1, ink on pink
-   7.6:1, muted on paper 9:1. */
+/* Rules and contrast ratios live in design.md. Ink on yellow 14:1, muted on
+   paper 9:1. */
 :root {
   --paper: #fffdf5;
   --ink: #0d0d0d;
   --muted: #45443f;
   --yellow: #ffd93d;
-  --pink: #ff6fb5;
 
   --font-display: var(--font-archivo-black), Impact, sans-serif;
   --font-body: var(--font-space-grotesk), system-ui, sans-serif;
@@ -91,7 +90,7 @@ select {
 }
 
 ::selection {
-  background: var(--pink);
+  background: var(--yellow);
   color: var(--ink);
 }
 
@@ -137,12 +136,13 @@ select {
   padding-block: var(--section);
 }
 
-.on-yellow {
-  background: var(--yellow);
+/* Follows a section with the same background */
+.section--joined {
+  padding-top: 0;
 }
 
-.on-pink {
-  background: var(--pink);
+.on-yellow {
+  background: var(--yellow);
 }
 
 .on-ink {
@@ -516,6 +516,7 @@ select {
 }
 
 .log__detail {
+  transition: opacity 180ms, transform 180ms ease-out;
   display: grid;
   gap: 1rem;
   padding: 1.5rem clamp(1rem, 2vw, 1.5rem) 2rem;
@@ -525,6 +526,14 @@ select {
   .log summary {
     grid-template-columns: 6fr 2fr 2.4fr;
     align-items: baseline;
+  }
+}
+
+/* The detail comes from the row that was opened */
+@starting-style {
+  .log details[open] .log__detail {
+    opacity: 0;
+    transform: translateY(-0.5rem);
   }
 }
 
